@@ -22,8 +22,12 @@
 > internos com prefixo `_`), ao lado do título de cada componente. Blocos: status, Swift (nome e link do arquivo, ou a API
 > nativa), propriedades (tipo, opções, padrão e parâmetro Swift), "Quando usar / não usar" (das Usage Guidelines, só onde há
 > regra) e tokens usados. Status por fatos: 25 "No código", 11 "Referência de design", 6 "Parte de outro componente" e
-> 5 "Sem uso". O texto novo usa Inter e Roboto Mono (as fontes SF não estão disponíveis na automação). Ainda não há blocos
-> de acessibilidade nem versão ("desde vX"), e a Fase D (Light e Dark lado a lado e agrupamento por categoria) segue pendente.
+> 5 "Sem uso". Ainda não há blocos de acessibilidade nem versão ("desde vX"), e a Fase D (Light e Dark lado a lado e
+> agrupamento por categoria) segue pendente.
+>
+> **Atualização (2026-11-14), fontes SF:** com as fontes SF carregáveis na automação, as fichas e os rótulos do Spinner e
+> do Skeleton foram migrados de Inter e Roboto Mono para SF Pro e SF Mono (nome e status usam os estilos de texto do
+> arquivo). Os componentes locais reutilizáveis (Doc Header e chips) adiados na Fase B passam a ser possíveis.
 
 Somente leitura: **nada foi alterado no Figma.** Escopo: as 26 páginas do grupo COMPONENTS (mais Iconography e Templates)
 do arquivo `NdxangiWk18nefmJvebkTW`.
