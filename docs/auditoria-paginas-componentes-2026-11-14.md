@@ -55,6 +55,10 @@
 > do TableRow, sobrepostas, foram dispostas em grade. Excluídos por estarem vazios: o quadro "TableRow" (só o rótulo), a
 > seção "TableRow (novo)" e a segunda coluna de fichas.
 
+> **Atualização (2026-12-01), fontes (v1.67.2):** Raleway na Cover (SF Pro Heavy) e SF Compact Rounded no valor do Custom
+> Card (SF Pro Semibold) passaram para SF Pro; o arquivo todo usa só a família SF. O contador "0 SNAPSHOTS" da Cover foi
+> removido pelo usuário.
+
 Somente leitura (no momento da auditoria): **nada foi alterado no Figma.** Escopo: as 26 páginas do grupo COMPONENTS (mais Iconography e Templates)
 do arquivo `NdxangiWk18nefmJvebkTW`.
 
