@@ -42,7 +42,8 @@
 > **Atualização (2026-12-01), Fase D2 executada (Light e Dark):** o quadro "Light e Dark" foi replicado em mais 22 páginas
 > (23 no total, com o Button), com dois painéis por conjunto de componentes (changelog v1.66.0). Ficaram de fora Keyboard,
 > o Picker, Status Bar, Home Indicator e Templates. Achado: no Custom Card, o "Description:" do Card Number + Two Fields usa
-> preto e cinza fixos e quase some no Dark (não corrigido).
+> preto e cinza fixos e quase some no Dark. Corrigido na v1.66.1: o texto passou a usar `color-text/primary` e
+> `color-translucent/text-strong`.
 
 Somente leitura (no momento da auditoria): **nada foi alterado no Figma.** Escopo: as 26 páginas do grupo COMPONENTS (mais Iconography e Templates)
 do arquivo `NdxangiWk18nefmJvebkTW`.
