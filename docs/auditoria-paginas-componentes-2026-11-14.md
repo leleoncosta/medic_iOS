@@ -39,6 +39,11 @@
 > nos componentes e Inter em 1.143 textos de documentação; tudo migrou para SF Pro e SF Mono (v1.65.0). Restam Raleway
 > (2 textos de marca na Cover) e SF Compact Rounded (2 textos no Custom Card), mantidos até decisão.
 
+> **Atualização (2026-12-01), Fase D2 executada (Light e Dark):** o quadro "Light e Dark" foi replicado em mais 22 páginas
+> (23 no total, com o Button), com dois painéis por conjunto de componentes (changelog v1.66.0). Ficaram de fora Keyboard,
+> o Picker, Status Bar, Home Indicator e Templates. Achado: no Custom Card, o "Description:" do Card Number + Two Fields usa
+> preto e cinza fixos e quase some no Dark (não corrigido).
+
 Somente leitura (no momento da auditoria): **nada foi alterado no Figma.** Escopo: as 26 páginas do grupo COMPONENTS (mais Iconography e Templates)
 do arquivo `NdxangiWk18nefmJvebkTW`.
 
