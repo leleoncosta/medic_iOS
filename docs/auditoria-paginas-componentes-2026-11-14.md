@@ -34,6 +34,11 @@
 > "── Exibição de dados ──", "── Feedback ──", "── Sistema iOS ──"). Nenhuma página foi renomeada ou apagada. Registrado
 > no changelog como v1.63.0. A Fase D2 (Light e Dark lado a lado) segue pendente, com piloto proposto no Button.
 
+> **Atualização (2026-12-01), piloto da D2 e auditoria de fontes:** criado o quadro "Light e Dark" na página Button
+> (24 variantes nos dois temas; changelog v1.64.0). A auditoria de fontes achou Roboto (14 textos) e JetBrains Mono (14)
+> nos componentes e Inter em 1.143 textos de documentação; tudo migrou para SF Pro e SF Mono (v1.65.0). Restam Raleway
+> (2 textos de marca na Cover) e SF Compact Rounded (2 textos no Custom Card), mantidos até decisão.
+
 Somente leitura (no momento da auditoria): **nada foi alterado no Figma.** Escopo: as 26 páginas do grupo COMPONENTS (mais Iconography e Templates)
 do arquivo `NdxangiWk18nefmJvebkTW`.
 
