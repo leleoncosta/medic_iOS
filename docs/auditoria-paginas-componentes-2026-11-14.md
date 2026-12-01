@@ -29,7 +29,12 @@
 > do Skeleton foram migrados de Inter e Roboto Mono para SF Pro e SF Mono (nome e status usam os estilos de texto do
 > arquivo). Os componentes locais reutilizáveis (Doc Header e chips) adiados na Fase B passam a ser possíveis.
 
-Somente leitura: **nada foi alterado no Figma.** Escopo: as 26 páginas do grupo COMPONENTS (mais Iconography e Templates)
+> **Atualização (2026-11-30), Fase D1 executada (agrupamento):** as 26 páginas de COMPONENTS foram reordenadas em seis
+> categorias, com uma página separadora nova por grupo ("── Ações ──", "── Entradas ──", "── Navegação ──",
+> "── Exibição de dados ──", "── Feedback ──", "── Sistema iOS ──"). Nenhuma página foi renomeada ou apagada. Registrado
+> no changelog como v1.63.0. A Fase D2 (Light e Dark lado a lado) segue pendente, com piloto proposto no Button.
+
+Somente leitura (no momento da auditoria): **nada foi alterado no Figma.** Escopo: as 26 páginas do grupo COMPONENTS (mais Iconography e Templates)
 do arquivo `NdxangiWk18nefmJvebkTW`.
 
 ## 1. Diagnóstico: duas gerações de página
