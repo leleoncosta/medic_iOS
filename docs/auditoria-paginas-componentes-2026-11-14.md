@@ -45,6 +45,16 @@
 > preto e cinza fixos e quase some no Dark. Corrigido na v1.66.1: o texto passou a usar `color-text/primary` e
 > `color-translucent/text-strong`.
 
+> **Atualização (2026-12-01), layout de duas colunas:** em 25 páginas, as fichas técnicas saíram da seção dos componentes e
+> ficam numa seção própria à direita ("Fichas técnicas / página"), empilhadas desde o topo. A seção principal manteve
+> componentes, exemplos e o quadro Light e Dark (no fim). Table Views tem uma coluna por seção. Registrado na v1.67.0.
+> Pendência antiga, não tratada: em Switches & Sliders o rótulo "Slider" se sobrepõe ao quadro do Switch.
+
+> **Atualização (2026-12-01), Table Views reorganizada (v1.67.1):** as duas seções viraram uma, com cabeçalho, Atoms
+> (TableRow-Leading), Molecules (TableRow e Table Row Group), Exemplos e Light e Dark, e uma coluna de fichas. As 18 variantes
+> do TableRow, sobrepostas, foram dispostas em grade. Excluídos por estarem vazios: o quadro "TableRow" (só o rótulo), a
+> seção "TableRow (novo)" e a segunda coluna de fichas.
+
 Somente leitura (no momento da auditoria): **nada foi alterado no Figma.** Escopo: as 26 páginas do grupo COMPONENTS (mais Iconography e Templates)
 do arquivo `NdxangiWk18nefmJvebkTW`.
 
