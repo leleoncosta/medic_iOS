@@ -79,7 +79,7 @@ Slide Action de linha: use `.swipeActions` do SwiftUI (o `MedicTableRow` não o 
 
 ## Lacunas (não existem neste pacote; não improvise com o mesmo nome)
 
-Keyboard (depende de biblioteca externa do Figma) e Elevation (sombras `Elevation/*`); Notification com `Options`
+Keyboard (a página saiu do Figma em 2026-12-02; no app o teclado é sempre o nativo do iOS) e Elevation (sombras `Elevation/*`); Notification com `Options`
 (Clear/Options: use `.swipeActions`); os tipos "Two Lines" da opção do SegmentedPicker.
 Se a tela precisar de um deles, **peça o componente** (ou leia a spec no Figma e crie seguindo o fluxo abaixo).
 
@@ -122,6 +122,6 @@ Ao criar um componente, preencha o bloco "Versão" da ficha técnica no Figma co
 - Padding inferior da `MedicTopNavigation` (Figma varia de 6 a 9 pt por variante; o código usa 6).
 - Tokens `translucent/*` já carregam o alfa: **não** aplique `.opacity(...)` por cima (o "@70" do Figma é o mesmo alfa).
 - `MedicPagination`: o Figma fixa a cor por posição (provável defeito); o código segue a página atual.
-- Keyboard do Figma depende de biblioteca externa (Apple UI kit); não reproduzido.
+- Keyboard: a página foi removida do Figma (dependia da biblioteca externa da Apple); o teclado é o nativo do iOS.
 - Dynamic Type não implementado (estilos de tamanho fixo, como no Figma).
 - Descrições de variáveis no Figma são mecânicas (nome + valor); a intenção de uso de cada token ainda não foi escrita.

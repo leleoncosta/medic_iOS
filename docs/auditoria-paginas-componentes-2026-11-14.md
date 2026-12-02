@@ -97,6 +97,11 @@
 > tinham cor fixa, e painel Picker em Light e Dark na página Date Picker (variante Column=3). Os valores Dark são os
 > cinzas escuros da Apple (systemGray); o divisor Dark (#545458 a 65%) e o alfa de 36% do Light estão a confirmar com o
 > design. Tokens também em `tools/tokens-data.txt`, `MedicColor.swift` e `tokens.json`. Não compilado (sem Mac).
+>
+> **Decisão (2026-12-02), Keyboard (v1.74.0):** o usuário autorizou excluir a página `-> Keyboard` (61 componentes
+> locais e a ficha; 1.758 instâncias da biblioteca externa da Apple; nenhuma outra página dependia dela), sem capturas
+> arquivadas. A coleção Semantic/Keyboard (8 variáveis) foi mantida. Restauração só pelo histórico de versões do Figma.
+> As menções anteriores a Keyboard neste relatório descrevem o estado da época. `AGENTS.md` e `README.md` atualizados.
 
 Somente leitura (no momento da auditoria): **nada foi alterado no Figma.** Escopo: as 26 páginas do grupo COMPONENTS (mais Iconography e Templates)
 do arquivo `NdxangiWk18nefmJvebkTW`.
