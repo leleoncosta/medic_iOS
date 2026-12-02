@@ -65,6 +65,12 @@
 > quase invisível do Segmented Picker e cinzas da roda do Picker (sem token equivalente), mantidos. Face ID (v1.68.2): o glifo do
 > Prompting usava `surface/elevated` (igual ao fundo) e o check do Success usava `text/on-primary` (semântica errada);
 > os dois passaram para `translucent/text-strong`, e os ícones aparecem no Light e no Dark.
+>
+> **Atualização (2026-12-02), fichas com Versão e Acessibilidade (v1.69.0):** 34 fichas ganharam o bloco ACESSIBILIDADE
+> (texto tirado dos modificadores do código Swift; componentes sem modificador próprio ou nativos do sistema levam a nota
+> correspondente) e 28 fichas de componentes Medic ganharam o bloco VERSÃO ("No código desde v1.0.0"). Como o repositório
+> não tinha versionamento, a tag `v1.0.0` marca o estado inicial e o critério (MAJOR, MINOR, PATCH) foi registrado no
+> `AGENTS.md`. Fichas sem componente próprio ficaram como estavam; as seções foram reempilhadas e redimensionadas.
 
 Somente leitura (no momento da auditoria): **nada foi alterado no Figma.** Escopo: as 26 páginas do grupo COMPONENTS (mais Iconography e Templates)
 do arquivo `NdxangiWk18nefmJvebkTW`.

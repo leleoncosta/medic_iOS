@@ -109,6 +109,13 @@ foco e Dynamic Type já vêm prontos). Siga as regras de uso da tabela acima.
    Os PNGs de cada componente (claro/escuro) saem como artefato `component-snapshots`.
    `TextField` aparece como marcador amarelo nos PNGs (limitação do `ImageRenderer`).
 
+## Versionamento do pacote
+
+O pacote usa tags `vX.Y.Z` no repositório. MAJOR: quebra de API (parâmetro removido ou renomeado). MINOR: componente novo.
+PATCH: correção sem mudança de API. A tag `v1.0.0` marca o estado inicial (os 25 componentes, 2026-11-13).
+Ao criar um componente, preencha o bloco "Versão" da ficha técnica no Figma com a tag em que ele entra
+("No código desde vX.Y.Z") e o bloco "Acessibilidade" com o que o código declara (rótulo, valor, traços).
+
 ## Pendências conhecidas
 
 - Cor do placeholder/ícone da busca na `MedicTopNavigation` (usa `color-translucent/text-secondary`, sem token no Figma).
