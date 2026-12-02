@@ -71,6 +71,18 @@
 > correspondente) e 28 fichas de componentes Medic ganharam o bloco VERSÃO ("No código desde v1.0.0"). Como o repositório
 > não tinha versionamento, a tag `v1.0.0` marca o estado inicial e o critério (MAJOR, MINOR, PATCH) foi registrado no
 > `AGENTS.md`. Fichas sem componente próprio ficaram como estavam; as seções foram reempilhadas e redimensionadas.
+>
+> **Atualização (2026-12-02), Doc Kit (v1.70.0):** os 17 cabeçalhos ("Header + Icon") e os 28 rótulos de tipo
+> ("_Component Type") das páginas eram cópias soltas; agora são instâncias de `Doc / Header` (Label, Link, Mostrar link,
+> Ícone) e `Doc / Section Label` (Tipo), guardados na seção "Doc Kit" da Governance junto com 17 ícones `Doc Icon`.
+> Aberto: o link e o glifo de Iconography, Face ID e Keyboard repetem os de Notifications, e os de Custom Card os de
+> Navigation Bars; precisam do link correto da HIG.
+>
+> **Atualização (2026-12-02), cabeçalho nas demais páginas (v1.71.0):** o link da HIG foi removido do `Doc / Header`
+> (o aberto acima deixa de valer) e o título ocupa a largura disponível. Button, TextField, Checkbox, Radio, Badge,
+> Section Header, Empty State, Spinner e Skeleton ganharam o cabeçalho. Como não tinham ícone, usam o de uma página da
+> mesma família (decisão do usuário), trocável pela propriedade Ícone. Colors, Typography, Grid, Elevation & Motion e
+> Templates ficaram de fora (têm cabeçalho próprio ou não seguem o padrão de página de componente).
 
 Somente leitura (no momento da auditoria): **nada foi alterado no Figma.** Escopo: as 26 páginas do grupo COMPONENTS (mais Iconography e Templates)
 do arquivo `NdxangiWk18nefmJvebkTW`.
