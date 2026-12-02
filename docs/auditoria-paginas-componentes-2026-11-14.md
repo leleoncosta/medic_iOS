@@ -83,6 +83,11 @@
 > Section Header, Empty State, Spinner e Skeleton ganharam o cabeçalho. Como não tinham ícone, usam o de uma página da
 > mesma família (decisão do usuário), trocável pela propriedade Ícone. Colors, Typography, Grid, Elevation & Motion e
 > Templates ficaram de fora (têm cabeçalho próprio ou não seguem o padrão de página de componente).
+>
+> **Atualização (2026-12-02), página Templates (v1.72.0):** a página passou ao padrão de duas colunas: seção principal com
+> `Doc / Header`, as 6 telas em Light e uma cópia de cada em Dark, e a seção de fichas com uma ficha por tela
+> (composição lida do Figma, componentes Swift a compor e tokens; sem texto de "quando usar" inventado). O ícone do
+> cabeçalho é o do Status Bar, por falta de ícone próprio.
 
 Somente leitura (no momento da auditoria): **nada foi alterado no Figma.** Escopo: as 26 páginas do grupo COMPONENTS (mais Iconography e Templates)
 do arquivo `NdxangiWk18nefmJvebkTW`.
