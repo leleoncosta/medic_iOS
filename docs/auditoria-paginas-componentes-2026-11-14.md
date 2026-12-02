@@ -59,6 +59,13 @@
 > Card (SF Pro Semibold) passaram para SF Pro; o arquivo todo usa só a família SF. O contador "0 SNAPSHOTS" da Cover foi
 > removido pelo usuário.
 
+> **Atualização (2026-12-02), ajustes finais (v1.68.1):** o traço do check do Face ID usa `color-text/on-primary`; a
+> Typography diz 38 Text Styles (todos vinculados às variáveis); a Governance ganhou a seção 2.1 "Checklist de página de
+> componente". Varredura de cores fixas: o restante é moldura do iOS (status bar, notch, bateria, Home Indicator), contorno
+> quase invisível do Segmented Picker e cinzas da roda do Picker (sem token equivalente), mantidos. Face ID (v1.68.2): o glifo do
+> Prompting usava `surface/elevated` (igual ao fundo) e o check do Success usava `text/on-primary` (semântica errada);
+> os dois passaram para `translucent/text-strong`, e os ícones aparecem no Light e no Dark.
+
 Somente leitura (no momento da auditoria): **nada foi alterado no Figma.** Escopo: as 26 páginas do grupo COMPONENTS (mais Iconography e Templates)
 do arquivo `NdxangiWk18nefmJvebkTW`.
 
