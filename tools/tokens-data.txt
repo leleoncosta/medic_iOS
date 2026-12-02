@@ -227,6 +227,12 @@ C|color-messages/bubble-sent-bg|#448AF7|#448AF7
 C|color-messages/bubble-received-bg|#E9E9EB|neutral-800
 C|color-notification/incoming-call-backdrop|#181818B2|#181818B2
 C|color-notification/call-accept-accent|#34C759|#34C759
+C|color-picker/text-selected|neutral-950|neutral-0
+C|color-picker/text-near|neutral-400|neutral-400
+C|color-picker/text-mid|neutral-300|#636366
+C|color-picker/text-far|#C7C7CC|#48484A
+C|color-picker/text-faint|#D1D1D6|#3A3A3C
+C|color-picker/divider|#3C3C435C|#545458A6
 # Escala de espaçamento primitiva (px). Atenção: spacing/16 vale 64 (não 16).
 N|spacing/0|0
 N|spacing/1|2

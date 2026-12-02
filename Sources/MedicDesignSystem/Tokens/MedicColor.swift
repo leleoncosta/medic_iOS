@@ -139,4 +139,10 @@ public enum MedicColor {
     public static let messagesBubbleReceivedBg = Color(light: Color(hex: 0xE9E9EB), dark: MedicPalette.neutral800)  // color-messages/bubble-received-bg
     public static let notificationIncomingCallBackdrop = Color(light: Color(hex: 0x181818, alpha: 0.7), dark: Color(hex: 0x181818, alpha: 0.7))  // color-notification/incoming-call-backdrop
     public static let notificationCallAcceptAccent = Color(light: Color(hex: 0x34C759), dark: Color(hex: 0x34C759))  // color-notification/call-accept-accent
+    public static let pickerTextSelected = Color(light: MedicPalette.neutral950, dark: MedicPalette.neutral0)  // color-picker/text-selected
+    public static let pickerTextNear = Color(light: MedicPalette.neutral400, dark: MedicPalette.neutral400)  // color-picker/text-near
+    public static let pickerTextMid = Color(light: MedicPalette.neutral300, dark: Color(hex: 0x636366))  // color-picker/text-mid
+    public static let pickerTextFar = Color(light: Color(hex: 0xC7C7CC), dark: Color(hex: 0x48484A))  // color-picker/text-far
+    public static let pickerTextFaint = Color(light: Color(hex: 0xD1D1D6), dark: Color(hex: 0x3A3A3C))  // color-picker/text-faint
+    public static let pickerDivider = Color(light: Color(hex: 0x3C3C43, alpha: 0.36), dark: Color(hex: 0x545458, alpha: 0.65))  // color-picker/divider
 }

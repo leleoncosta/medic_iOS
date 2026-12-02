@@ -88,6 +88,15 @@
 > `Doc / Header`, as 6 telas em Light e uma cópia de cada em Dark, e a seção de fichas com uma ficha por tela
 > (composição lida do Figma, componentes Swift a compor e tokens; sem texto de "quando usar" inventado). O ícone do
 > cabeçalho é o do Status Bar, por falta de ícone próprio.
+>
+> **Decisão (2026-12-02), página WIP:** mantida como está (4 telas de exemplo de clínica, sem fichas nem Light e Dark),
+> por escolha do usuário.
+>
+> **Atualização (2026-12-02), Picker (v1.73.0):** decisão do usuário: criar tokens. Seis tokens `color-picker/*`
+> (text-selected, text-near, text-mid, text-far, text-faint, divider) em Semantic/Color, vinculados aos 140 nós que
+> tinham cor fixa, e painel Picker em Light e Dark na página Date Picker (variante Column=3). Os valores Dark são os
+> cinzas escuros da Apple (systemGray); o divisor Dark (#545458 a 65%) e o alfa de 36% do Light estão a confirmar com o
+> design. Tokens também em `tools/tokens-data.txt`, `MedicColor.swift` e `tokens.json`. Não compilado (sem Mac).
 
 Somente leitura (no momento da auditoria): **nada foi alterado no Figma.** Escopo: as 26 páginas do grupo COMPONENTS (mais Iconography e Templates)
 do arquivo `NdxangiWk18nefmJvebkTW`.
