@@ -51,6 +51,7 @@ public struct MedicNumberCard: View {
         MedicCard {
             VStack(alignment: .leading, spacing: 0) {
                 Text(label).medicText(.footnoteRegular).foregroundStyle(MedicColor.translucentTextStrong)
+                    .frame(maxWidth: .infinity, alignment: .trailing)  // Figma: rótulo alinhado à direita
                 VStack(alignment: .leading, spacing: MedicSpace.space4) {
                     Text(title).medicText(.caption1Medium).foregroundStyle(MedicColor.textPrimary)
                     Text(value).medicText(Self.valueStyle).foregroundStyle(MedicColor.textBrand)
