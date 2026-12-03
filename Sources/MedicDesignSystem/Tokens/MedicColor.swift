@@ -121,14 +121,6 @@ public enum MedicColor {
     public static let inputErrorText = Color(light: MedicPalette.feedbackRed600, dark: MedicPalette.feedbackRed300)  // color-input/error-text
     public static let inputIconLeading = Color(light: MedicPalette.neutral500, dark: MedicPalette.neutral400)  // color-input/icon-leading
     public static let inputIconTrailing = Color(light: MedicPalette.neutral400, dark: MedicPalette.neutral500)  // color-input/icon-trailing
-    public static let keyboardKeyHighlightBg = Color(light: MedicPalette.neutral0, dark: MedicPalette.neutral700)  // color-keyboard/key-highlight-bg
-    public static let keyboardKeyDimBg = Color(light: MedicPalette.neutral300, dark: MedicPalette.neutral800)  // color-keyboard/key-dim-bg
-    public static let keyboardBodyBg = Color(light: MedicPalette.neutral50, dark: MedicPalette.neutral900)  // color-keyboard/body-bg
-    public static let keyboardKeyText = Color(light: MedicPalette.neutral900, dark: MedicPalette.neutral0)  // color-keyboard/key-text
-    public static let keyboardKeyIcon = Color(light: MedicPalette.neutral950, dark: MedicPalette.neutral0)  // color-keyboard/key-icon
-    public static let keyboardKeyAccentGlyph = Color(light: Color(hex: 0x3478F6), dark: Color(hex: 0x3478F6))  // color-keyboard/key-accent-glyph
-    public static let keyboardKeyActionBg = Color(light: Color(hex: 0x0F77F0), dark: Color(hex: 0x0F77F0))  // color-keyboard/key-action-bg
-    public static let keyboardKeyIconSecondary = Color(light: MedicPalette.neutral600, dark: MedicPalette.neutral0)  // color-keyboard/key-icon-secondary
     public static let translucentTextTertiary = Color(light: Color(hex: 0x3C3C43, alpha: 0.3), dark: Color(hex: 0xEBEBF5, alpha: 0.3))  // color-translucent/text-tertiary
     public static let translucentTextSecondary = Color(light: Color(hex: 0x3C3C43, alpha: 0.6), dark: Color(hex: 0xEBEBF5, alpha: 0.6))  // color-translucent/text-secondary
     public static let translucentTextStrong = Color(light: Color(hex: 0x3C3C43, alpha: 0.7), dark: Color(hex: 0xEBEBF5, alpha: 0.7))  // color-translucent/text-strong

@@ -102,6 +102,46 @@
 > locais e a ficha; 1.758 instâncias da biblioteca externa da Apple; nenhuma outra página dependia dela), sem capturas
 > arquivadas. A coleção Semantic/Keyboard (8 variáveis) foi mantida. Restauração só pelo histórico de versões do Figma.
 > As menções anteriores a Keyboard neste relatório descrevem o estado da época. `AGENTS.md` e `README.md` atualizados.
+>
+> **Atualização (2026-12-02), páginas Foundation (v1.75.0):** o `Doc / Header` ganhou a propriedade Mostrar ícone.
+> Colors, Typography, Grid e Elevation & Motion passaram a usá-lo (ícone desligado, título original, linha "Fonte"
+> mantida abaixo) e a Iconography teve o ícone de Face ID desligado. Decisões do usuário: ícone opcional e subtítulo mantido.
+>
+> **Auditoria de tokens (2026-12-03, v1.76.0):** paridade Figma e repositório conferida (140 cores e 31 tokens de espaço
+> semânticos). Corrigidos, por decisão do usuário: 24 textos do Picker Column=4 (tokens de borda → `color-picker/*`), 12
+> textos do Calendar (`translucent/divider` → `translucent/text-tertiary`), 6 títulos destrutivos do Table Views
+> (`action/destructive/bg` → `action/destructive/text-subtle`) e escopos de `action/primary/text`, `border/default`,
+> `border/subtle` e `translucent/text-strong`. Em aberto: ~300 valores de espaço e raio sem token (TableRow, TextField,
+> Custom Card, Skeleton; o kit da Apple fica de fora), 2 textos do Pill Button com `surface/secondary`, limpeza do Doc Kit
+> (Doc Icon / Keyboard e / Iconography sem uso, sem descrições, sem ficha) e a coleção Semantic/Keyboard sem uso.
+>
+> **Espaço e raio (2026-12-03, v1.77.0):** por decisão do usuário, 42 gaps, 92 paddings e 5 raios dos componentes Medic
+> (TextField, TableRow e grupo, Custom Card, Skeleton, Slider, SearchField, overlay do Pill Button) foram ligados a tokens
+> semânticos, e a primitivos onde não há semântico (`spacing/kit-11`, `spacing/5`); nenhum valor mudou. Sem token, mantidos:
+> raio 2, 28, 40, 1 e 1,85, padding 15, gap 100 e gap 5. Kit da Apple fora do escopo. Isso resolve o item de ~300 valores
+> da auditoria acima, exceto o kit.
+>
+> **Limpeza do Doc Kit e Keyboard (2026-12-03, v1.78.0):** por decisão do usuário, excluídos `Doc Icon / Keyboard` e
+> `Doc Icon / Iconography` (sem instâncias; restam 15) e escritas as descrições dos Doc Icon, do `Doc / Header` e do
+> `Doc / Section Label`; sem ficha nova. A coleção Semantic/Keyboard (8 variáveis) foi excluída no Figma e os tokens
+> `color-keyboard/*` saíram de `tools/tokens-data.txt`, `MedicColor.swift` e `tokens.json` (132 cores semânticas no código;
+> nenhum uso em Swift). A contagem de 140 cores semânticas citada acima era anterior a esta limpeza.
+>
+> **Governança: Cover, checklist e versionamento (2026-12-03, v1.79.0):** atualizados na página Governance, sem pedir
+> confirmação (autorização do usuário para informações de governança). A Cover passou a "101 componentes, 361 tokens,
+> 34 páginas" (42 conjuntos + 59 componentes avulsos fora da Governance; 361 variáveis; 34 páginas com conteúdo). No
+> checklist de página, o item 2 cita o `Doc / Header`, os rótulos `Doc / Section Label` e o quadro "Light e Dark"; o item 3
+> inclui os blocos Versão e Acessibilidade. Nova nota abaixo da tabela de versões: a numeração do Changelog (v1.x) versiona
+> o arquivo Figma e é independente das tags `vX.Y.Z` do pacote Swift (a ficha técnica usa a tag do pacote).
+>
+> **Ajustes estruturais (2026-12-03, v1.80.0):** por decisão do usuário, (1) o Doc Kit saiu da Governance para a página
+> própria "🧩 Doc Kit" (logo após a Governance; ids e instâncias mantidos); (2) Templates saiu de "Sistema iOS" para o novo
+> grupo "── Modelos ──"; checklist item 1 e Cover (35 páginas) atualizados na Governance. (3) Elevation entrou no pacote
+> Swift: linhas `E|` em `tools/tokens-data.txt` (valores lidos dos 10 estilos `Elevation/Level-0..4` e `/Dark`),
+> `MedicElevation.swift` gerado, `.medicElevation(_:cornerRadius:)` e teste de snapshot; tokens.json ganhou o grupo
+> `shadow`. Aproximação: raio = blur/2, sombras em cadeia, sombra interna do Dark como borda interna; não compilado.
+> (4) Biblioteca: "Design System - iOS" consta como biblioteca de time ligada ao arquivo (existe publicação), mas daqui não
+> dá para saber se a última versão foi publicada; publicar pelo menu Libraries do Figma depois de aprovar as mudanças.
 
 Somente leitura (no momento da auditoria): **nada foi alterado no Figma.** Escopo: as 26 páginas do grupo COMPONENTS (mais Iconography e Templates)
 do arquivo `NdxangiWk18nefmJvebkTW`.

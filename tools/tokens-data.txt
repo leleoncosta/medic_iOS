@@ -2,6 +2,7 @@
 # Extraído das variáveis do Figma em 2026-11-13. Formato: tipo|nome|valor(es)
 # P = primitiva de cor | C = cor semântica (claro|escuro; alias de primitiva ou #hex)
 # N = número primitivo | S = espaçamento/raio semântico (Default|Dense; spacing/N ou número)
+# E = elevação (sombras em camadas, claro|escuro; veja o comentário no fim do arquivo)
 P|brand-blue/50|#EBF3F8
 P|brand-blue/100|#C7DDE9
 P|brand-blue/200|#94BDD4
@@ -209,14 +210,6 @@ C|color-input/helper|neutral-500|neutral-400
 C|color-input/error-text|feedback-red-600|feedback-red-300
 C|color-input/icon-leading|neutral-500|neutral-400
 C|color-input/icon-trailing|neutral-400|neutral-500
-C|color-keyboard/key-highlight-bg|neutral-0|neutral-700
-C|color-keyboard/key-dim-bg|neutral-300|neutral-800
-C|color-keyboard/body-bg|neutral-50|neutral-900
-C|color-keyboard/key-text|neutral-900|neutral-0
-C|color-keyboard/key-icon|neutral-950|neutral-0
-C|color-keyboard/key-accent-glyph|#3478F6|#3478F6
-C|color-keyboard/key-action-bg|#0F77F0|#0F77F0
-C|color-keyboard/key-icon-secondary|neutral-600|neutral-0
 C|color-translucent/text-tertiary|#3C3C434D|#EBEBF54D
 C|color-translucent/text-secondary|#3C3C4399|#EBEBF599
 C|color-translucent/text-strong|#3C3C43B2|#EBEBF5B2
@@ -308,3 +301,10 @@ S|radius/kit-13|13|13
 S|radius/kit-14|14|14
 S|radius/kit-8-91|8.91|8.91
 S|radius/kit-6-93|6.93|6.93
+# E = elevação (estilos de efeito Elevation/* do Figma): E|nível|camadas claro|camadas escuro ("-" = sem sombra)
+# camada = tipo,x,y,blur,spread,cor,alfa (tipo d = sombra externa, i = sombra interna; cor 000000 ou FFFFFF)
+E|level-0|-|-
+E|level-1|d,0,1,3,0,000000,0.08;d,0,1,2,0,000000,0.04|i,0,0,0,0.5,FFFFFF,0.12
+E|level-2|d,0,4,8,0,000000,0.08;d,0,2,4,0,000000,0.06|d,0,4,8,0,000000,0.45;i,0,0,0,0.5,FFFFFF,0.08
+E|level-3|d,0,12,20,0,000000,0.12;d,0,4,8,0,000000,0.06|d,0,12,20,0,000000,0.5;i,0,0,0,0.5,FFFFFF,0.06
+E|level-4|d,0,24,32,0,000000,0.14;d,0,8,12,0,000000,0.08|d,0,24,32,0,000000,0.6;i,0,0,0,1,FFFFFF,0.1

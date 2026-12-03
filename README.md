@@ -20,7 +20,7 @@ Ele compila o pacote num Mac virtual, roda `Tests/MedicDesignSystemTests` no sim
 
 | Pasta | Conteúdo |
 |---|---|
-| `Sources/MedicDesignSystem/Tokens` | `MedicPalette` (primitivas), `MedicColor` (semânticas Light/Dark), `MedicSpacing` (Default/Dense), `MedicSpace`, `MedicSizing`, `MedicSafeArea`, `MedicMotion` — **gerados, não edite** |
+| `Sources/MedicDesignSystem/Tokens` | `MedicPalette` (primitivas), `MedicColor` (semânticas Light/Dark), `MedicSpacing` (Default/Dense), `MedicSpace`, `MedicSizing`, `MedicSafeArea`, `MedicMotion`, `MedicElevation` — **gerados, não edite** |
 | `Sources/MedicDesignSystem/Typography` | `MedicTextStyle` e `.medicText(_:)` (estilos de texto do Figma) |
 | `Sources/MedicDesignSystem/Components` | Componentes do núcleo (abaixo) |
 | `Sources/MedicDesignSystem/Previews` | Galeria para conferir contra o Figma |
@@ -91,4 +91,4 @@ powershell -ExecutionPolicy Bypass -File tools/generate-tokens.ps1
 - **Notification**: o estado Pressed usa a sobreposição `state-pressed-overlay` (o Figma não detalha); o fundo é sólido `surface/elevated` (o blur de 80 do Figma não é reproduzido, pois o fundo é opaco). O estado Options (Clear) fica para `.swipeActions`.
 - **IncomingCall**: tamanho dos glifos de recusar/aceitar assumido em 16 pt. O tipo do telefone ("mobile") usa `#EBEBF5` a 60% nos dois temas: o Figma usa `translucent/text-secondary`, que escurece no tema claro e some sobre o fundo escuro do banner.
 - **Custom Card**: dos 7 cartões do Figma, 3 viraram componentes próprios (Number, Profile Icon, Textarea Row); os de linha (Profile Icon + Two/Four Labels, Three Labels Row) e o Card Number + Two Fields compõem-se com `MedicCard` e `MedicTableRow`. O valor grande do `MedicNumberCard` usa 32 pt Semibold sem estilo de texto no Figma (altura de linha 37 lida do Figma, espaçamento 0 assumido).
-- Sem elevação (sombras `Elevation/*`). A página Keyboard foi removida do Figma em 2026-12-02; o teclado é o nativo do iOS.
+- **Elevation**: os 5 níveis (Light e Dark) saem de `tools/tokens-data.txt` (linhas `E|`) para `MedicElevation` e `.medicElevation(_:cornerRadius:)`. No SwiftUI o raio é `blur / 2`, as camadas se empilham como sombras em cadeia e a sombra interna do Dark vira uma borda interna de largura `spread`; é aproximação do Figma, ainda não comparada com o app. Nenhum componente usa o modificador ainda (os cartões e controles têm sombras próprias). A página Keyboard foi removida do Figma em 2026-12-02; o teclado é o nativo do iOS.

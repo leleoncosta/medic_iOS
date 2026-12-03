@@ -12,6 +12,8 @@ o pacote sem inventar valores.
    - Espaçamento e raios: `@Environment(\.medicSpacing) private var spacing` e `spacing.paddingComponentMd`,
      `spacing.gapStackSm`, `spacing.radiusXl`... (modos `standard` e `dense`).
    - Tamanhos fixos: `MedicSizing` (toque 44, ícone, avatar), `MedicSafeArea`, `MedicSpace` (escala primitiva).
+   - Sombras: `.medicElevation(.level2, cornerRadius: spacing.radiusXl)` (níveis 0 a 4, claro/escuro; do Figma `Elevation/*`).
+     Sombras de componentes do Figma (`Bar/*`, `Control/*`) ficam dentro de cada componente.
    - Texto: `.medicText(.bodyRegular)` etc. (`MedicTextStyle`); nunca `.font(.system(...))` solto.
    - Ícones: `MedicIcon("nome.do.simbolo")` (SF Symbols, 22 pt, cor `color-icon/default`).
 2. **Não edite `Sources/MedicDesignSystem/Tokens/Medic*.swift` nem `tokens/tokens.json`**: são gerados.
@@ -79,7 +81,7 @@ Slide Action de linha: use `.swipeActions` do SwiftUI (o `MedicTableRow` não o 
 
 ## Lacunas (não existem neste pacote; não improvise com o mesmo nome)
 
-Keyboard (a página saiu do Figma em 2026-12-02; no app o teclado é sempre o nativo do iOS) e Elevation (sombras `Elevation/*`); Notification com `Options`
+Keyboard (a página saiu do Figma em 2026-12-02; no app o teclado é sempre o nativo do iOS); Notification com `Options`
 (Clear/Options: use `.swipeActions`); os tipos "Two Lines" da opção do SegmentedPicker.
 Se a tela precisar de um deles, **peça o componente** (ou leia a spec no Figma e crie seguindo o fluxo abaixo).
 
@@ -115,6 +117,7 @@ O pacote usa tags `vX.Y.Z` no repositório. MAJOR: quebra de API (parâmetro rem
 PATCH: correção sem mudança de API. A tag `v1.0.0` marca o estado inicial (os 25 componentes, 2026-11-13).
 Ao criar um componente, preencha o bloco "Versão" da ficha técnica no Figma com a tag em que ele entra
 ("No código desde vX.Y.Z") e o bloco "Acessibilidade" com o que o código declara (rótulo, valor, traços).
+O Changelog da página Governance (v1.x) versiona o arquivo Figma e é numeração independente das tags do pacote.
 
 ## Pendências conhecidas
 

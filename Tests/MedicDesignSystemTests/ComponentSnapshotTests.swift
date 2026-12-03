@@ -27,6 +27,21 @@ final class ComponentSnapshotTests: XCTestCase {
         }
     }
 
+    func testElevation() throws {
+        try snapshot("elevation", width: 390) {
+            HStack(spacing: 16) {
+                ForEach(Array(MedicElevation.allCases.enumerated()), id: \.offset) { _, level in
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .fill(MedicColor.surfaceElevated)
+                        .frame(width: 56, height: 56)
+                        .medicElevation(level, cornerRadius: 12)
+                }
+            }
+            .padding(24)
+            .background(MedicColor.surfacePrimary)
+        }
+    }
+
     func testBadges() throws {
         try snapshot("badge", width: 390) {
             VStack(alignment: .leading, spacing: 12) {

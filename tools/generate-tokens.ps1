@@ -38,10 +38,20 @@ function JsonColorRef([string]$v) {
 }
 
 $lines = Get-Content (Join-Path $PSScriptRoot 'tokens-data.txt') -Encoding UTF8 | Where-Object { $_ -and -not $_.StartsWith('#') }
-$PAL = @(); $SEM = @(); $NUM = @(); $SPC = @()
+$PAL = @(); $SEM = @(); $NUM = @(); $SPC = @(); $ELV = @()
 foreach ($l in $lines) {
     $f = $l.Split('|')
-    switch ($f[0]) { 'P' { $PAL += ,$f } 'C' { $SEM += ,$f } 'N' { $NUM += ,$f } 'S' { $SPC += ,$f } }
+    switch ($f[0]) { 'P' { $PAL += ,$f } 'C' { $SEM += ,$f } 'N' { $NUM += ,$f } 'S' { $SPC += ,$f } 'E' { $ELV += ,$f } }
+}
+# Camadas de elevação: "d,0,1,3,0,000000,0.08;..." -> lista de @{ inner; x; y; blur; spread; hex; alpha }
+function ParseLayers([string]$s) {
+    $out = @()
+    if ($s -eq '-') { return ,$out }
+    foreach ($ly in ($s -split ';')) {
+        $p = $ly.Split(',')
+        $out += ,@{ inner = ($p[0] -eq 'i'); x = (Num $p[1]); y = (Num $p[2]); blur = (Num $p[3]); spread = (Num $p[4]); hex = $p[5]; alpha = (Num $p[6]) }
+    }
+    return ,$out
 }
 $spacing = @{}; foreach ($n in $NUM) { if ($n[1].StartsWith('spacing/')) { $spacing[$n[1]] = Num $n[2] } }
 function Px([string]$v) { if ($spacing.ContainsKey($v)) { return $spacing[$v] } else { return (Num $v) } }
@@ -74,6 +84,24 @@ foreach ($s in $SPC) {
         '$extensions' = [ordered]@{ 'com.medic.mode' = [ordered]@{ dense = "$(Fmt (Px $s[3]))px" } }
     }
     SetPath $tree (@('dimension') + $path) $tok
+}
+function JsonLayers($layers) {
+    $arr = @()
+    foreach ($ly in $layers) {
+        $rgb = if ($ly.hex -eq 'FFFFFF') { '255, 255, 255' } else { '0, 0, 0' }
+        $arr += ,([ordered]@{
+            color = "rgba($rgb, $(Fmt $ly.alpha))"; offsetX = "$(Fmt $ly.x)px"; offsetY = "$(Fmt $ly.y)px"
+            blur = "$(Fmt $ly.blur)px"; spread = "$(Fmt $ly.spread)px"; inset = $ly.inner
+        })
+    }
+    return ,$arr
+}
+$tree['shadow'] = [ordered]@{}
+foreach ($e in $ELV) {
+    $tree['shadow'][$e[1]] = [ordered]@{
+        '$value' = @(JsonLayers (ParseLayers $e[2])); '$type' = 'shadow'
+        '$extensions' = [ordered]@{ 'com.medic.mode' = [ordered]@{ dark = @(JsonLayers (ParseLayers $e[3])) } }
+    }
 }
 New-Item -ItemType Directory -Force (Join-Path $root 'tokens') | Out-Null
 [IO.File]::WriteAllText((Join-Path $root 'tokens/tokens.json'), ($tree | ConvertTo-Json -Depth 12), $utf8)
@@ -128,4 +156,76 @@ foreach ($mode in @(@('standard',2), @('dense',3))) {
 [void]$sb.AppendLine("}`n`nprivate struct MedicSpacingKey: EnvironmentKey {`n    static let defaultValue = MedicSpacing.standard`n}`n`npublic extension EnvironmentValues {`n    var medicSpacing: MedicSpacing {`n        get { self[MedicSpacingKey.self] }`n        set { self[MedicSpacingKey.self] = newValue }`n    }`n}")
 [IO.File]::WriteAllText((Join-Path $dir 'MedicSpacing.swift'), $sb.ToString(), $utf8)
 
-"OK: $($PAL.Count) primitivas de cor, $($SEM.Count) cores semânticas, $($NUM.Count) números, $($SPC.Count) espaçamentos/raios"
+function SwiftLayers($layers) {
+    if ($layers.Count -eq 0) { return '[]' }
+    $items = @()
+    foreach ($ly in $layers) {
+        $items += "MedicShadowLayer(isInner: $(([string]$ly.inner).ToLower()), x: $(Fmt $ly.x), y: $(Fmt $ly.y), blur: $(Fmt $ly.blur), spread: $(Fmt $ly.spread), isWhite: $(([string]($ly.hex -eq 'FFFFFF')).ToLower()), alpha: $(Fmt $ly.alpha))"
+    }
+    return "[`n            " + ($items -join ",`n            ") + "`n        ]"
+}
+$sb = New-Object System.Text.StringBuilder
+[void]$sb.Append($hdr)
+[void]$sb.AppendLine(@'
+
+/// Uma camada de sombra de um nível de elevação (valores lidos dos estilos de efeito `Elevation/*` do Figma).
+/// `blur` é o raio do Figma; no SwiftUI o raio é `blur / 2`. Sombra interna (`isInner`) não existe no SwiftUI:
+/// `medicElevation` a desenha como borda interna de largura `spread`.
+public struct MedicShadowLayer {
+    public let isInner: Bool
+    public let x: CGFloat
+    public let y: CGFloat
+    public let blur: CGFloat
+    public let spread: CGFloat
+    public let isWhite: Bool
+    public let alpha: Double
+
+    public var color: Color { (isWhite ? Color.white : Color.black).opacity(alpha) }
+}
+
+/// Níveis de elevação (0 a 4), claro e escuro. Use `.medicElevation(.level2, cornerRadius: spacing.radiusXl)`.
+public enum MedicElevation: CaseIterable {
+'@)
+foreach ($e in $ELV) { [void]$sb.AppendLine("    case $(Camel $e[1])") }
+[void]$sb.AppendLine("`n    public func layers(isDark: Bool) -> [MedicShadowLayer] {`n        switch (self, isDark) {")
+foreach ($e in $ELV) {
+    [void]$sb.AppendLine("        case (.$(Camel $e[1]), false): return $(SwiftLayers (ParseLayers $e[2]))")
+    [void]$sb.AppendLine("        case (.$(Camel $e[1]), true): return $(SwiftLayers (ParseLayers $e[3]))")
+}
+[void]$sb.AppendLine(@'
+        }
+    }
+}
+
+private struct MedicElevationModifier: ViewModifier {
+    let level: MedicElevation
+    let cornerRadius: CGFloat
+    @Environment(\.colorScheme) private var colorScheme
+
+    func body(content: Content) -> some View {
+        let layers = level.layers(isDark: colorScheme == .dark)
+        let outer = layers.filter { !$0.isInner }
+        let inner = layers.filter { $0.isInner }
+        return outer.reduce(AnyView(content)) { view, layer in
+            AnyView(view.shadow(color: layer.color, radius: layer.blur / 2, x: layer.x, y: layer.y))
+        }
+        .overlay {
+            ForEach(Array(inner.enumerated()), id: \.offset) { _, layer in
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .strokeBorder(layer.color, lineWidth: layer.spread)
+                    .allowsHitTesting(false)
+            }
+        }
+    }
+}
+
+public extension View {
+    /// Aplica a elevação do Figma (`Elevation/Level-N`), com o tema atual. `cornerRadius` é o raio da borda interna do escuro.
+    func medicElevation(_ level: MedicElevation, cornerRadius: CGFloat = 0) -> some View {
+        modifier(MedicElevationModifier(level: level, cornerRadius: cornerRadius))
+    }
+}
+'@)
+[IO.File]::WriteAllText((Join-Path $dir 'MedicElevation.swift'), $sb.ToString(), $utf8)
+
+"OK: $($PAL.Count) primitivas de cor, $($SEM.Count) cores semânticas, $($NUM.Count) números, $($SPC.Count) espaçamentos/raios, $($ELV.Count) níveis de elevação"
