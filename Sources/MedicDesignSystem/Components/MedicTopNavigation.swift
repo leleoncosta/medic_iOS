@@ -85,7 +85,7 @@ public struct MedicTopNavigation<Trailing: View, Bottom: View>: View {
         if onBack != nil || backTitle != nil {
             Button { onBack?() } label: {
                 HStack(spacing: MedicSpace.spaceKit5) {
-                    Image(systemName: "chevron.left").font(.system(size: 22))
+                    Image(systemName: "chevron.left").font(.system(size: MedicSizing.iconGlyph))
                     if let backTitle { Text(backTitle).medicText(.bodyRegular) }
                 }
                 .foregroundStyle(MedicColor.navBarAction)

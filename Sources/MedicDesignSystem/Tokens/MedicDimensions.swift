@@ -37,6 +37,7 @@ public enum MedicSizing {
     public static let iconMd: CGFloat = 20
     public static let iconLg: CGFloat = 24
     public static let iconXl: CGFloat = 32
+    public static let iconGlyph: CGFloat = 22
     public static let avatarSm: CGFloat = 32
     public static let avatarMd: CGFloat = 40
     public static let avatarLg: CGFloat = 56

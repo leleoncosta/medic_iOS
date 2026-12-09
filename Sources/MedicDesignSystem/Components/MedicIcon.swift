@@ -14,7 +14,7 @@ public struct MedicIcon: View {
 
     public var body: some View {
         Image(systemName: name)
-            .font(.system(size: 22))
+            .font(.system(size: MedicSizing.iconGlyph))
             .foregroundStyle(color)
             .accessibilityHidden(true)
     }

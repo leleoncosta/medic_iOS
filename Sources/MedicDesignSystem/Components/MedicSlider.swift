@@ -50,7 +50,7 @@ public struct MedicSlider: View {
 
     private func sideIcon(_ name: String) -> some View {
         Image(systemName: name)
-            .font(.system(size: 22))
+            .font(.system(size: MedicSizing.iconGlyph))
             .foregroundStyle(MedicColor.translucentDivider)
             .accessibilityHidden(true)
     }

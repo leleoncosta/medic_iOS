@@ -15,7 +15,8 @@ o pacote sem inventar valores.
    - Sombras: `.medicElevation(.level2, cornerRadius: spacing.radiusXl)` (níveis 0 a 4, claro/escuro; do Figma `Elevation/*`).
      Sombras de componentes do Figma (`Bar/*`, `Control/*`) ficam dentro de cada componente.
    - Texto: `.medicText(.bodyRegular)` etc. (`MedicTextStyle`); nunca `.font(.system(...))` solto.
-   - Ícones: `MedicIcon("nome.do.simbolo")` (SF Symbols, 22 pt, cor `color-icon/default`).
+   - Ícones: `MedicIcon("nome.do.simbolo")` (SF Symbols, 22 pt, cor `color-icon/default`). Para um glifo fora do `MedicIcon`,
+     use `.font(.system(size: MedicSizing.iconGlyph))`, nunca o número solto.
 2. **Não edite `Sources/MedicDesignSystem/Tokens/Medic*.swift` nem `tokens/tokens.json`**: são gerados.
    Para mudar um token: edite `tools/tokens-data.txt` e rode
    `powershell -ExecutionPolicy Bypass -File tools/generate-tokens.ps1`.
@@ -110,6 +111,21 @@ foco e Dynamic Type já vêm prontos). Siga as regras de uso da tabela acima.
 6. Não há Swift no Windows: valide enviando para a `main` e lendo o GitHub Actions (`.github/workflows/ios.yml`).
    Os PNGs de cada componente (claro/escuro) saem como artefato `component-snapshots`.
    `TextField` aparece como marcador amarelo nos PNGs (limitação do `ImageRenderer`).
+
+## Fluxo de alteração: testar antes de commitar
+
+Todo ajuste passa por `tools/change-queue.ps1` (PowerShell, na raiz do repositório). Nada é commitado sem ordem do usuário.
+
+1. Fez o ajuste: `powershell -ExecutionPolicy Bypass -File tools/change-queue.ps1 add -Message "descrição"`.
+   Ele roda as verificações e, só se passarem, põe os arquivos alterados na fila (com a impressão digital de cada um).
+   Verificações: formato e referências do `tokens-data.txt`; arquivos gerados em dia (regenera e avisa); nenhum valor solto novo
+   nos componentes (a linha de base `tools/check-baseline.txt` guarda os conhecidos); todo componente com teste, README, AGENTS e
+   template Code Connect; chaves e parênteses balanceados no Swift.
+2. `status` mostra a fila e avisa se algum arquivo mudou depois do teste; `recheck` retesta; `drop -Id N` tira um item.
+3. Quando o usuário disser "Commitar e enviar": `flush -Push -WatchCI` (commita cada item da fila, envia e espera o GitHub Actions).
+4. Exceção decidida (valor solto aceito): registre no README e rode `baseline`; não edite a linha de base à mão.
+
+O script não compila Swift (não há Mac): a compilação e os testes de imagem seguem no GitHub Actions.
 
 ## Versionamento do pacote
 

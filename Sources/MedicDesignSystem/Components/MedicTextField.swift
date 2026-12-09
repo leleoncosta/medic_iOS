@@ -73,7 +73,7 @@ public struct MedicTextField: View {
 
             HStack(spacing: spacing.gapInlineMd) {
                 if let leadingSystemImage {
-                    Image(systemName: leadingSystemImage).font(.system(size: 22))
+                    Image(systemName: leadingSystemImage).font(.system(size: MedicSizing.iconGlyph))
                         .foregroundStyle(disabled ? MedicColor.inputTextDisabled : MedicColor.inputIconLeading)
                 }
                 TextField(
@@ -87,7 +87,7 @@ public struct MedicTextField: View {
                 .focused($isFocused)
                 .disabled(disabled)
                 if let trailingSystemImage {
-                    Image(systemName: trailingSystemImage).font(.system(size: 22))
+                    Image(systemName: trailingSystemImage).font(.system(size: MedicSizing.iconGlyph))
                         .foregroundStyle(disabled ? MedicColor.inputTextDisabled : MedicColor.inputIconTrailing)
                 }
             }

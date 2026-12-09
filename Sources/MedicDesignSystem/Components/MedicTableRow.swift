@@ -63,11 +63,11 @@ public struct MedicTableRow<Leading: View>: View {
                 if let rightLabel { Text(rightLabel).medicText(.footnoteRegular).foregroundStyle(secondaryColor) }
                 if let date { Text(date).medicText(.footnoteRegular).foregroundStyle(secondaryColor) }
                 if let trailingSystemImage {
-                    Image(systemName: trailingSystemImage).font(.system(size: 22))
+                    Image(systemName: trailingSystemImage).font(.system(size: MedicSizing.iconGlyph))
                         .foregroundStyle(isEnabled ? MedicColor.iconDefault : MedicColor.textDisabled)
                 }
                 if showChevron {
-                    Image(systemName: "chevron.right").font(.system(size: 22))
+                    Image(systemName: "chevron.right").font(.system(size: MedicSizing.iconGlyph))
                         .foregroundStyle(MedicColor.translucentDivider)
                 }
             }

@@ -1,0 +1,41 @@
+MedicButton.swift|HStack(spacing: 8) {
+MedicCard.swift|.shadow(color: .black.opacity(shadow == .none ? 0 : 0.1), radius: shadow == .soft ? 32 : 8.5, x: 0, y: shadow == .soft ? 4 : 0)
+MedicCard.swift|VStack(alignment: .leading, spacing: 0) {
+MedicCard.swift|VStack(alignment: .leading, spacing: 0) {
+MedicCard.swift|VStack(spacing: 0) {
+MedicIncomingCallBanner.swift|.font(.system(size: 16))
+MedicIncomingCallBanner.swift|.padding(.horizontal, 14)
+MedicIncomingCallBanner.swift|.padding(.vertical, 20)
+MedicIncomingCallBanner.swift|HStack(spacing: 14) {
+MedicIncomingCallBanner.swift|HStack(spacing: 20) {
+MedicIncomingCallBanner.swift|Text(phoneType).medicText(.title3Regular).foregroundStyle(Color(hex: 0xEBEBF5, alpha: 0.6))
+MedicMessageBubble.swift|.padding(.leading, 42)
+MedicMessageBubble.swift|HStack(alignment: .bottom, spacing: 12) {
+MedicMessageBubble.swift|VStack(alignment: isSender ? .trailing : .leading, spacing: 8) {
+MedicNotification.swift|VStack(alignment: .leading, spacing: 0) {
+MedicPagination.swift|HStack(spacing: 9) {
+MedicPillButton.swift|.shadow(color: .black.opacity(0.25), radius: 2, x: 0, y: 4)
+MedicPillButton.swift|VStack(spacing: 0) {
+MedicSearchField.swift|.font(.system(size: 15))
+MedicSearchField.swift|HStack(spacing: 14) {
+MedicSegmentedPicker.swift|.overlay(RoundedRectangle(cornerRadius: spacing.radiusKit693).strokeBorder(Color.black.opacity(0.04), lineWidth: 0.5))
+MedicSegmentedPicker.swift|.padding(.horizontal, 6)
+MedicSegmentedPicker.swift|.padding(2)
+MedicSegmentedPicker.swift|.shadow(color: .black.opacity(0.04), radius: 0.5, x: 0, y: 3)
+MedicSegmentedPicker.swift|.shadow(color: .black.opacity(0.12), radius: 4, x: 0, y: 3)
+MedicSegmentedPicker.swift|HStack(spacing: 0) {
+MedicSelect.swift|.font(.system(size: 12, weight: .bold))
+MedicSlider.swift|.shadow(color: .black.opacity(0.12), radius: 2, x: 0, y: 0.5)
+MedicSlider.swift|.shadow(color: .black.opacity(0.12), radius: 6.5, x: 0, y: 6)
+MedicSwitch.swift|.padding(2)
+MedicSwitch.swift|.shadow(color: .black.opacity(0.06), radius: 0.5, x: 0, y: 3)
+MedicSwitch.swift|.shadow(color: .black.opacity(0.15), radius: 4, x: 0, y: 3)
+MedicTabBar.swift|.font(.system(size: 10, weight: .medium))
+MedicTabBar.swift|.shadow(color: .black.opacity(0.3), radius: 0, x: 0, y: -0.5)
+MedicTabBar.swift|HStack(spacing: 0) {
+MedicTableRow.swift|VStack(alignment: .leading, spacing: 0) {
+MedicTableRow.swift|VStack(spacing: 0) {
+MedicTopNavigation.swift|.padding(9)
+MedicTopNavigation.swift|.padding(9)
+MedicTopNavigation.swift|.shadow(color: .black.opacity(0.3), radius: 0, x: 0, y: 0.5)
+MedicTopNavigation.swift|HStack(spacing: 0) {

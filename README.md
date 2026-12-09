@@ -74,7 +74,7 @@ powershell -ExecutionPolicy Bypass -File tools/generate-tokens.ps1
 - **Padding inferior do TopNavigation**: no Figma varia de 6 a 9 pt por variante; o código usa 6 (`space3`).
 - **Busca do TopNavigation**: usa `MedicSearchField` com fundo `surface/primary`; lupa e texto de apoio em `color-translucent/text-secondary` (lido no Figma).
 - **Tokens translúcidos**: o alfa já está no token (`translucent/*`). O Figma mostra "@70" ou "@40" ao lado, mas é o mesmo alfa, aplicado uma vez (medido no render do Figma). Não aplique `.opacity` por cima.
-- **Tamanho dos ícones**: 22 pt em todos (glifo SF Pro do Figma). Se o visual divergir no app, ajuste em `MedicIcon`.
+- **Tamanho dos ícones**: 22 pt em todos (glifo SF Pro do Figma), agora pelo token `sizing/icon-glyph` (`MedicSizing.iconGlyph`). Se o visual divergir no app, ajuste o token. Ainda soltos no código, sem token: glifo de 16 pt (`MedicIncomingCallBanner`), 15 pt (lupa da `MedicSearchField`), 12 pt (check do `MedicSelect`) e 10 pt (rótulo do `MedicTabBar`).
 - **Dynamic Type**: os estilos usam tamanho fixo, como no Figma.
 - **iOS mínimo**: 16 (escolha do assistente; `Package.swift`).
 - **Checkbox/Radio**: a camada Pressed Overlay cobre só a caixa de 22 pt (medido no Figma), com o alfa do token `state-pressed-overlay`. O check e o traço usam as medidas do Figma (traço de 2 pt, pontas arredondadas).

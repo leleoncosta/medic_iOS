@@ -30,7 +30,7 @@ public struct MedicTabBar: View {
                 let selected = item.id == selection
                 Button { selection = item.id } label: {
                     VStack(spacing: MedicSpace.spaceKit5) {
-                        Image(systemName: item.systemImage).font(.system(size: 22))
+                        Image(systemName: item.systemImage).font(.system(size: MedicSizing.iconGlyph))
                         Text(item.title)
                             .font(.system(size: 10, weight: .medium))
                             .tracking(-0.24)

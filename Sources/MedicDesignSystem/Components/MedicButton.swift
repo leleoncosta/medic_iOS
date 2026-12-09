@@ -34,9 +34,9 @@ public struct MedicButton: View {
     public var body: some View {
         Button(action: action) {
             HStack(spacing: 8) {
-                if let leadingSystemImage { Image(systemName: leadingSystemImage).font(.system(size: 22)) }
+                if let leadingSystemImage { Image(systemName: leadingSystemImage).font(.system(size: MedicSizing.iconGlyph)) }
                 Text(title).medicText(size == .large ? .headlineSemibold : .calloutMedium)
-                if let trailingSystemImage { Image(systemName: trailingSystemImage).font(.system(size: 22)) }
+                if let trailingSystemImage { Image(systemName: trailingSystemImage).font(.system(size: MedicSizing.iconGlyph)) }
             }
         }
         .buttonStyle(MedicButtonStyle(kind: kind, size: size, fullWidth: fullWidth))

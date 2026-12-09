@@ -142,6 +142,12 @@
 > `shadow`. Aproximação: raio = blur/2, sombras em cadeia, sombra interna do Dark como borda interna; não compilado.
 > (4) Biblioteca: "Design System - iOS" consta como biblioteca de time ligada ao arquivo (existe publicação), mas daqui não
 > dá para saber se a última versão foi publicada; publicar pelo menu Libraries do Figma depois de aprovar as mudanças.
+>
+> **Token do ícone (2026-12-09, v1.81.0):** nova auditoria em `docs/auditoria-design-system-2026-12-09.md`. Por decisão do
+> usuário, criada a variável `sizing/icon-glyph` = 22 (Primitive/Spacing, escopo largura e altura, com descrição) e a linha
+> `N|sizing/icon-glyph|22` em `tools/tokens-data.txt`; os 11 usos de `.font(.system(size: 22))` viraram
+> `MedicSizing.iconGlyph`. A variável não está ligada a nós: o glifo é texto que se ajusta ao conteúdo (larguras de 13 a
+> 28 pt nos 49 Icon / *). Ficam soltos, por decisão: 16, 15, 12 e 10 pt (registrados no README). Cover: 362 tokens.
 
 Somente leitura (no momento da auditoria): **nada foi alterado no Figma.** Escopo: as 26 páginas do grupo COMPONENTS (mais Iconography e Templates)
 do arquivo `NdxangiWk18nefmJvebkTW`.

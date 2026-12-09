@@ -56,7 +56,7 @@ public struct MedicSearchField: View {
                 .submitLabel(.search)
             if let trailingSystemImage {
                 Image(systemName: trailingSystemImage)
-                    .font(.system(size: 22))
+                    .font(.system(size: MedicSizing.iconGlyph))
                     .foregroundStyle(MedicColor.translucentTextSecondary)
                     .accessibilityHidden(true)
             }
